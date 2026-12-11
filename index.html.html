@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academy Stars 2 - Unit 6: Transport & Safety</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-Friendly Rounded Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #fef9c3 100%);
+      min-height: 100vh;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .font-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Chunky 3D Toy Buttons */
+    .toy-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .toy-btn:active:not(:disabled) {
+      transform: translateY(5px);
+    }
+
+    .btn-green {
+      background: #22c55e;
+      box-shadow: 0 7px 0 #15803d;
+      color: #ffffff;
+    }
+    .btn-green:hover:not(:disabled) {
+      background: #16a34a;
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    .btn-choice {
+      background: #ffffff;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 6px 0 #0284c7;
+      color: #0f172a;
+    }
+    .btn-choice:hover:not(:disabled) {
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+    .btn-choice:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0284c7;
+    }
+
+    .btn-selected {
+      background: #fef08a !important;
+      border-color: #eab308 !important;
+      box-shadow: 0 6px 0 #ca8a04 !important;
+      transform: scale(1.04);
+    }
+
+    .btn-correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      box-shadow: 0 6px 0 #15803d !important;
+      color: #14532d !important;
+    }
+
+    .btn-wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 6px 0 #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Fun Animations */
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-bounce-slow {
+      animation: floatBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(250, 204, 21, 0)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.9)); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 1.3s ease-in-out infinite;
+    }
+
+    @keyframes happyZoom {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.18) rotate(-4deg); }
+      70% { transform: scale(1.18) rotate(4deg); }
+      100% { transform: scale(1.05) rotate(0deg); }
+    }
+    .animate-happy {
+      animation: happyZoom 0.55s ease-out forwards;
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-9px); }
+      50% { transform: translateX(9px); }
+      75% { transform: translateX(-5px); }
+    }
+    .animate-wobble {
+      animation: gentleWobble 0.38s ease-in-out;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== 1. TITLE SCREEN ==================== -->
+  <main id="screen-start" class="w-full max-w-[680px] bg-white rounded-[2.25rem] p-6 sm:p-10 shadow-2xl border-4 border-sky-300 text-center">
+    <div class="inline-block bg-amber-300 text-amber-950 font-extrabold text-sm sm:text-base px-4 py-1.5 rounded-full mb-4">
+      Academy Stars 2 • Unit 6
+    </div>
+
+    <h1 class="font-title text-4xl sm:text-6xl text-slate-900 leading-tight mb-3">
+      Stay Safe!
+    </h1>
+    <p class="text-lg sm:text-xl font-extrabold text-sky-700 mb-6">
+      18 Fun Puzzles &amp; Mini-Games
+    </p>
+
+    <!-- 4 Giant Cute Vehicle & Safety Emojis -->
+    <div class="flex items-center justify-center gap-4 sm:gap-7 my-7">
+      <span class="text-6xl sm:text-7xl animate-bounce-slow" style="animation-delay: 0s;">🚌</span>
+      <span class="text-6xl sm:text-7xl animate-bounce-slow" style="animation-delay: 0.2s;">🚦</span>
+      <span class="text-6xl sm:text-7xl animate-bounce-slow" style="animation-delay: 0.4s;">🚁</span>
+      <span class="text-6xl sm:text-7xl animate-bounce-slow" style="animation-delay: 0.6s;">🚂</span>
+    </div>
+
+    <button
+      onclick="startGame()"
+      class="toy-btn btn-green font-title text-3xl sm:text-4xl px-12 py-5 rounded-3xl w-full sm:w-auto cursor-pointer"
+    >
+      PLAY NOW ▶
+    </button>
+  </main>
+
+  <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+  <section id="screen-game" class="hidden w-full max-w-[680px]">
+    <!-- Minimalist Top Bar: Progress, Game Badge, Stars, Sound -->
+    <header class="bg-white/95 rounded-3xl px-3.5 py-2.5 mb-3.5 shadow-md border-4 border-sky-200 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Progress Pill -->
+      <div class="bg-sky-100 border-2 border-sky-300 px-3 py-1 rounded-2xl font-title text-lg sm:text-xl text-sky-800 whitespace-nowrap">
+        <span id="progress-text">1 / 18</span>
+      </div>
+
+      <!-- Mini-Game Type Badge -->
+      <div id="game-badge" class="bg-purple-100 border-2 border-purple-300 px-3 py-1 rounded-2xl font-extrabold text-sm sm:text-base text-purple-900 truncate">
+        🧩 Match Puzzle
+      </div>
+
+      <!-- Star Counter -->
+      <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-2xl flex items-center gap-1 shrink-0">
+        <span class="text-xl">⭐</span>
+        <span id="star-count" class="font-title text-lg sm:text-xl text-amber-900">0</span>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button
+        id="sound-btn"
+        onclick="toggleSound()"
+        aria-label="Toggle Sound"
+        class="bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 w-11 h-11 rounded-2xl text-xl flex items-center justify-center shrink-0 cursor-pointer"
+      >
+        🔊
+      </button>
+    </header>
+
+    <!-- Single Centered White Card -->
+    <div class="bg-white rounded-[2.25rem] p-5 sm:p-7 shadow-2xl border-4 border-sky-300 text-center">
+      <!-- Prompt + Listen Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-4">
+        <h2 id="question-text" class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+          Match the pictures and words!
+        </h2>
+        <button
+          onclick="speakCurrentPrompt()"
+          class="bg-amber-300 hover:bg-amber-400 active:translate-y-0.5 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 border-amber-500 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+        >
+          <span>🔊</span> Listen
+        </button>
+      </div>
+
+      <!-- Encouraging Helper Hint (Only appears briefly on wrong tap) -->
+      <div id="helper-hint" class="hidden mb-3 bg-amber-100 border-2 border-amber-400 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-1.5 rounded-2xl">
+        Boing! Try again! You can do it! 💪
+      </div>
+
+      <!-- Dynamic Mini-Game Arena -->
+      <div id="game-arena" class="w-full">
+        <!-- Injected dynamically for each mini-game type -->
+      </div>
+
+      <!-- Cheerful Feedback Banner (Hidden until round solved) -->
+      <div id="feedback-banner" class="hidden mt-5 pt-4 border-t-4 border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="feedback-text" class="font-title text-2xl sm:text-3xl text-green-600">
+          Beep Beep! Great job! 🎉
+        </div>
+        <button
+          id="next-btn"
+          onclick="nextRound()"
+          class="toy-btn btn-green font-title text-2xl sm:text-3xl px-8 py-3 rounded-2xl w-full sm:w-auto cursor-pointer"
+        >
+          NEXT ➔
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. VICTORY SCREEN ==================== -->
+  <section id="screen-victory" class="hidden w-full max-w-[680px] bg-white rounded-[2.25rem] p-6 sm:p-9 shadow-2xl border-4 border-amber-400 text-center">
+    <div class="text-7xl sm:text-8xl mb-2 animate-bounce-slow">🏆</div>
+
+    <h2 class="font-title text-4xl sm:text-5xl text-slate-900 mb-2">
+      Unit 6 Master!
+    </h2>
+
+    <!-- Big Stars Earned Display -->
+    <div class="bg-amber-100 border-4 border-amber-300 rounded-3xl py-3 px-6 inline-block my-2">
+      <div id="final-stars-text" class="font-title text-2xl sm:text-3xl text-amber-900">
+        ⭐ 18 / 18 Stars!
+      </div>
+    </div>
+
+    <!-- Quick Visual Summary of Mastered Unit 6 Words -->
+    <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl p-4 my-4 text-left">
+      <div class="font-title text-lg sm:text-xl text-sky-900 text-center mb-2.5">
+        Words &amp; Rules You Mastered:
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 text-sm sm:text-base font-extrabold text-slate-800">
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚌 bus / buses</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚁 helicopter</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚛 lorry / lorries</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🏍️ motorbike</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">✈️ plane</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚂 train</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚦 traffic light</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🦓 crossing</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚶 pavement</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🔒 seat belt</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🪜 stairs / floor</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🚗 traffic jam</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🕰️ clock / cloud</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">🛝 sleep / slide</span>
+        <span class="bg-white px-3 py-1 rounded-xl border-2 border-sky-200">👓 glue / glasses</span>
+      </div>
+    </div>
+
+    <button
+      onclick="startGame()"
+      class="toy-btn btn-green font-title text-3xl sm:text-4xl px-10 py-4 rounded-3xl w-full sm:w-auto cursor-pointer mt-2"
+    >
+      🔄 Play Again
+    </button>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 18 MINI-GAMES COVERING ALL ACADEMY STARS 2 - UNIT 6 ("STAY SAFE")
+    // =========================================================================
+    const ROUNDS = [
+      // -----------------------------------------------------------------------
+      // MINI-GAME TYPE A: TAP-THE-PAIR MATCHING PUZZLE (Rounds 1 - 3)
+      // -----------------------------------------------------------------------
+      {
+        type: 'match',
+        badge: '🧩 Match Puzzle',
+        prompt: 'Tap a picture, then tap its matching word!',
+        speech: 'Tap a picture, then tap its matching word!',
+        pairs: [
+          { id: 'bus', art: '🚌', word: 'bus' },
+          { id: 'heli', art: '🚁', word: 'helicopter' },
+          { id: 'lorry', art: '🚛', word: 'lorry' },
+          { id: 'moto', art: '🏍️', word: 'motorbike' }
+        ],
+        praise: 'Awesome transport matching! 🚌🚁'
+      },
+      {
+        type: 'match',
+        badge: '🧩 Match Puzzle',
+        prompt: 'Match the transport and road signs!',
+        speech: 'Match the transport and road signs!',
+        pairs: [
+          { id: 'plane', art: '✈️', word: 'plane' },
+          { id: 'train', art: '🚂', word: 'train' },
+          { id: 'light', art: '🚦', word: 'traffic light' },
+          { id: 'cross', art: '🦓', word: 'crossing' }
+        ],
+        praise: 'Super road spotter! 🚦🦓'
+      },
+      {
+        type: 'match',
+        badge: '🧩 Match Puzzle',
+        prompt: 'Match the street and bus safety words!',
+        speech: 'Match the street and bus safety words!',
+        pairs: [
+          { id: 'pave', art: '🚶', word: 'pavement' },
+          { id: 'belt', art: '🔒', word: 'seat belt' },
+          { id: 'stairs', art: '🪜', word: 'stairs' },
+          { id: 'jam', art: '🚗🚙🚕', word: 'traffic jam' }
+        ],
+        praise: 'You know every Unit 6 word! 🌟'
+      },
+
+      // -----------------------------------------------------------------------
+      // MINI-GAME TYPE B: INTERACTIVE SCENE & ACTION PUZZLES (Rounds 4 - 8)
+      // -----------------------------------------------------------------------
+      {
+        type: 'buckle',
+        badge: '🔒 Safety Action',
+        prompt: 'Stay safe in the car! Tap to wear your seat belt!',
+        speech: 'Stay safe in the car! Tap to wear your seat belt!',
+        ruleText: 'Wear a seat belt!',
+        praise: 'Click! Wear a seat belt! 🔒'
+      },
+      {
+        type: 'choice',
+        badge: '🚦 Safety Game',
+        prompt: 'The light is RED! Tap the right rule!',
+        speech: 'The light is red! Tap the right rule!',
+        visual: `
+          <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl py-4 px-4 mb-4 flex items-center justify-center gap-6">
+            <svg viewBox="0 0 100 150" class="w-24 h-32" aria-label="Red Traffic Light">
+              <rect x="22" y="8" width="56" height="134" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+              <circle cx="50" cy="36" r="15" fill="#ef4444" stroke="#fca5a5" stroke-width="4"/>
+              <circle cx="50" cy="75" r="15" fill="#475569"/>
+              <circle cx="50" cy="114" r="15" fill="#475569"/>
+            </svg>
+            <div class="text-6xl">🛑🧒</div>
+          </div>
+        `,
+        options: ['Stop!', 'Run fast!', 'Shout!'],
+        correctIndex: 0,
+        praise: 'Stop! The light is red! 🛑'
+      },
+      {
+        type: 'crossroad',
+        badge: '🦓 Cross Puzzle',
+        prompt: 'Before you cross, look ___ and ___!',
+        speech: 'Before you cross the road, look left and right!',
+        praise: 'Look left and right! Safe crossing! 🦓'
+      },
+      {
+        type: 'choice',
+        badge: '🚌 Bus Safety',
+        prompt: 'On the school bus, tap the SAFE rule!',
+        speech: 'On the school bus, tap the safe rule!',
+        visual: `
+          <div class="bg-amber-50 border-3 border-amber-200 rounded-3xl py-4 px-4 mb-4">
+            <div class="text-6xl mb-1">🚌💺🧒</div>
+            <div class="text-sm sm:text-base font-extrabold text-amber-900">
+              Front • Back • Floor • Stairs
+            </div>
+          </div>
+        `,
+        options: [
+          "Walk to the back and sit down! Don't shout!",
+          'Stand and jump on the stairs!',
+          'Leave your bag on the floor and shout!'
+        ],
+        correctIndex: 0,
+        praise: "Great job! Sit down and don't shout! 🚌"
+      },
+      {
+        type: 'pavement',
+        badge: '🚶 Street Puzzle',
+        prompt: 'Where is it safe to walk? Tap the pavement!',
+        speech: 'Where is it safe to walk? Tap the pavement!',
+        praise: 'Walk on the pavement! Safe choice! 🚶'
+      },
+
+      // -----------------------------------------------------------------------
+      // MINI-GAME TYPE C: PHONICS & SPELLING TILE PUZZLES (Rounds 9 - 13)
+      // -----------------------------------------------------------------------
+      {
+        type: 'phonics',
+        badge: '🔤 Phonics Puzzle',
+        prompt: 'Tap the missing letters for clock & cloud!',
+        speech: 'Tap the missing letters for clock and cloud!',
+        items: [
+          { emoji: '🕰️', suffix: 'ock', fullWord: 'clock' },
+          { emoji: '☁️', suffix: 'oud', fullWord: 'cloud' }
+        ],
+        tiles: ['cl', 'sl', 'gl'],
+        correctTile: 'cl',
+        praise: 'cl — clock and cloud! 🕰️☁️'
+      },
+      {
+        type: 'phonics',
+        badge: '🔤 Phonics Puzzle',
+        prompt: 'Tap the missing letters for sleep & slide!',
+        speech: 'Tap the missing letters for sleep and slide!',
+        items: [
+          { emoji: '😴', suffix: 'eep', fullWord: 'sleep' },
+          { emoji: '🛝', suffix: 'ide', fullWord: 'slide' }
+        ],
+        tiles: ['cl', 'sl', 'gl'],
+        correctTile: 'sl',
+        praise: 'sl — sleep and slide! 😴🛝'
+      },
+      {
+        type: 'phonics',
+        badge: '🔤 Phonics Puzzle',
+        prompt: 'Tap the missing letters for glue & glasses!',
+        speech: 'Tap the missing letters for glue and glasses!',
+        items: [
+          { emoji: '🧴', suffix: 'ue', fullWord: 'glue' },
+          { emoji: '👓', suffix: 'asses', fullWord: 'glasses' }
+        ],
+        tiles: ['cl', 'sl', 'gl'],
+        correctTile: 'gl',
+        praise: 'gl — glue and glasses! 🧴👓'
+      },
+      {
+        type: 'plural',
+        badge: '✨ Plural Puzzle',
+        prompt: '1 bus ➔ 2 ___! Tap the right spelling!',
+        speech: 'One bus, two buses! Tap the right spelling!',
+        singularEmoji: '🚌',
+        singularText: '1 bus',
+        pluralEmoji: '🚌🚌',
+        tiles: ['buses', 'buss', 'busies'],
+        correctTile: 'buses',
+        praise: '1 bus ➔ 2 buses! 🚌🚌'
+      },
+      {
+        type: 'plural',
+        badge: '✨ Plural Puzzle',
+        prompt: '1 lorry ➔ 2 ___! Tap the right spelling!',
+        speech: 'One lorry, two lorries! Tap the right spelling!',
+        singularEmoji: '🚛',
+        singularText: '1 lorry',
+        pluralEmoji: '🚛🚛',
+        tiles: ['lorries', 'lorrys', 'lorryes'],
+        correctTile: 'lorries',
+        praise: '1 lorry ➔ 2 lorries! 🚛🚛'
+      },
+
+      // -----------------------------------------------------------------------
+      // MINI-GAME TYPE D: SENTENCE BUILDER & PRESENT CONTINUOUS Q&A (Rounds 14 - 18)
+      // -----------------------------------------------------------------------
+      {
+        type: 'train',
+        badge: '🚂 Word Train',
+        prompt: 'Tap the word blocks in order!',
+        speech: 'Look left and right!',
+        visual: '👀 ⬅️ ➡️',
+        words: ['Look', 'left', 'and', 'right!'],
+        praise: 'Choo-choo! Look left and right! 🚂'
+      },
+      {
+        type: 'train',
+        badge: '🚂 Word Train',
+        prompt: 'Build the safety sentence!',
+        speech: 'Walk on the pavement!',
+        visual: '🚶 🛣️',
+        words: ['Walk', 'on', 'the', 'pavement!'],
+        praise: 'Awesome! Walk on the pavement! 🚶'
+      },
+      {
+        type: 'choice',
+        badge: '💬 Q&A Game',
+        prompt: 'Are you playing a game?',
+        speech: 'Are you playing a game?',
+        visual: `
+          <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl py-4 px-4 mb-4">
+            <div class="text-7xl mb-1">🧒🎮</div>
+            <div class="text-base font-extrabold text-sky-800">(Playing a game!)</div>
+          </div>
+        `,
+        options: ['Yes, I am.', "No, I'm not."],
+        correctIndex: 0,
+        praise: 'Yes, I am! 🎮'
+      },
+      {
+        type: 'choice',
+        badge: '💬 Q&A Game',
+        prompt: 'Are you shouting?',
+        speech: 'Are you shouting?',
+        visual: `
+          <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl py-4 px-4 mb-4">
+            <div class="text-7xl mb-1">😴🤫</div>
+            <div class="text-base font-extrabold text-sky-800">(Quietly sleeping!)</div>
+          </div>
+        `,
+        options: ["No, I'm not.", 'Yes, I am.'],
+        correctIndex: 0,
+        praise: "No, I'm not! 🤫"
+      },
+      {
+        type: 'train',
+        badge: '🚂 Final Train',
+        prompt: 'Are you wearing a seat belt?',
+        speech: 'Are you wearing a seat belt? Yes, I am.',
+        visual: '🚗 🔒 🧒',
+        words: ['Yes,', 'I', 'am.'],
+        praise: 'Yes, I am! You finished Unit 6! 🏆'
+      }
+    ];
+
+    // =========================================================================
+    // GAME STATE
+    // =========================================================================
+    let currentIndex = 0;
+    let stars = 0;
+    let roundSolved = false;
+    let soundEnabled = true;
+
+    // Sub-state for interactive mini-games
+    let matchState = { selectedPic: null, selectedWord: null, matchedIds: [] };
+    let crossStep = 0; // 0 = waiting for 'left', 1 = waiting for 'right'
+    let trainBuilt = [];
+
+    // =========================================================================
+    // WEB AUDIO SOUND EFFECTS & SPEECH SYNTHESIS
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'pop') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } else if (type === 'click') {
+        // Seat belt metallic click!
+        [880, 1320].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, now + i * 0.05);
+          gain.gain.setValueAtTime(0.14, now + i * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.05);
+          osc.stop(now + i * 0.05 + 0.09);
+        });
+      } else if (type === 'correct') {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.34);
+        });
+      } else if (type === 'wrong') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.24);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === 'win') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.22, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.48);
+        });
+      }
+    }
+
+    function speakText(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.08;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+      if (!soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function showEncouragingHint(customMsg) {
+      const hintEl = document.getElementById('helper-hint');
+      hintEl.textContent = customMsg || 'Boing! Try again! You can do it! 💪';
+      hintEl.classList.remove('hidden');
+      clearTimeout(hintEl._timer);
+      hintEl._timer = setTimeout(() => {
+        hintEl.classList.add('hidden');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // NAVIGATION & ROUND RENDERER
+    // =========================================================================
+    function showScreen(id) {
+      ['screen-start', 'screen-game', 'screen-victory'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function startGame() {
+      currentIndex = 0;
+      stars = 0;
+      stopConfetti();
+      showScreen('screen-game');
+      renderRound();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      // Ensure shuffled order isn't identical to original when length > 1
+      if (copy.length > 1 && copy.every((v, idx) => v === arr[idx])) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      return copy;
+    }
+
+    function renderRound() {
+      const r = ROUNDS[currentIndex];
+      roundSolved = false;
+
+      // Update Top Bar
+      document.getElementById('progress-text').textContent = `${currentIndex + 1} / ${ROUNDS.length}`;
+      document.getElementById('game-badge').textContent = r.badge;
+      document.getElementById('star-count').textContent = stars;
+
+      // Update Prompt & Hide Feedback
+      document.getElementById('question-text').textContent = r.prompt;
+      document.getElementById('helper-hint').classList.add('hidden');
+      document.getElementById('feedback-banner').classList.add('hidden');
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = '';
+
+      if (r.type === 'match') {
+        renderMatchGame(r, arena);
+      } else if (r.type === 'buckle') {
+        renderBuckleGame(r, arena);
+      } else if (r.type === 'crossroad') {
+        renderCrossRoadGame(r, arena);
+      } else if (r.type === 'pavement') {
+        renderPavementGame(r, arena);
+      } else if (r.type === 'phonics') {
+        renderPhonicsGame(r, arena);
+      } else if (r.type === 'plural') {
+        renderPluralGame(r, arena);
+      } else if (r.type === 'train') {
+        renderTrainGame(r, arena);
+      } else {
+        renderChoiceGame(r, arena);
+      }
+
+      speakCurrentPrompt();
+    }
+
+    function speakCurrentPrompt() {
+      const r = ROUNDS[currentIndex];
+      speakText(r.speech);
+    }
+
+    function completeRound(customPraise) {
+      if (roundSolved) return;
+      roundSolved = true;
+      stars++;
+      document.getElementById('star-count').textContent = stars;
+      document.getElementById('helper-hint').classList.add('hidden');
+
+      playSound('correct');
+      launchConfetti(45);
+
+      const r = ROUNDS[currentIndex];
+      const praiseText = customPraise || r.praise;
+      document.getElementById('feedback-text').textContent = praiseText;
+      document.getElementById('next-btn').textContent =
+        currentIndex === ROUNDS.length - 1 ? 'FINISH 🏆' : 'NEXT ➔';
+      document.getElementById('feedback-banner').classList.remove('hidden');
+
+      speakText(praiseText.replace(/[^\w\s!'.,-]/g, ''));
+    }
+
+    function nextRound() {
+      if (currentIndex < ROUNDS.length - 1) {
+        currentIndex++;
+        renderRound();
+      } else {
+        showVictory();
+      }
+    }
+
+    function showVictory() {
+      playSound('win');
+      showScreen('screen-victory');
+      document.getElementById('final-stars-text').textContent = `⭐ ${stars} / ${ROUNDS.length} Stars!`;
+      speakText('Amazing! You are an Academy Stars Unit 6 Master!');
+      launchConfetti(140);
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE A: TAP-THE-PAIR MATCHING PUZZLE
+    // =========================================================================
+    function renderMatchGame(r, arena) {
+      matchState = { selectedPic: null, selectedWord: null, matchedIds: [] };
+      const shuffledWords = shuffleArray(r.pairs);
+
+      arena.innerHTML = `
+        <div class="mb-2 text-sm font-extrabold text-sky-700 uppercase tracking-wide">1. Tap a Picture</div>
+        <div id="match-pics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+        <div class="mb-2 text-sm font-extrabold text-amber-700 uppercase tracking-wide">2. Tap its Word</div>
+        <div id="match-words" class="grid grid-cols-2 gap-3"></div>
+      `;
+
+      const picsGrid = document.getElementById('match-pics');
+      const wordsGrid = document.getElementById('match-words');
+
+      r.pairs.forEach(pair => {
+        const btn = document.createElement('button');
+        btn.id = `pic-${pair.id}`;
+        btn.className = 'toy-btn btn-choice rounded-2xl py-4 px-2 text-4xl sm:text-5xl flex items-center justify-center cursor-pointer';
+        btn.textContent = pair.art;
+        btn.onclick = () => selectMatchPic(pair.id, pair.word);
+        picsGrid.appendChild(btn);
+      });
+
+      shuffledWords.forEach(pair => {
+        const btn = document.createElement('button');
+        btn.id = `word-${pair.id}`;
+        btn.className = 'toy-btn btn-choice rounded-2xl py-3.5 px-3 text-xl sm:text-2xl font-black cursor-pointer';
+        btn.textContent = pair.word;
+        btn.onclick = () => selectMatchWord(pair.id, pair.word);
+        wordsGrid.appendChild(btn);
+      });
+    }
+
+    function selectMatchPic(id, word) {
+      if (roundSolved || matchState.matchedIds.includes(id)) return;
+      playSound('pop');
+      speakText(word);
+
+      if (matchState.selectedPic) {
+        document.getElementById(`pic-${matchState.selectedPic}`)?.classList.remove('btn-selected');
+      }
+      matchState.selectedPic = id;
+      document.getElementById(`pic-${id}`).classList.add('btn-selected');
+      checkMatchPair();
+    }
+
+    function selectMatchWord(id, word) {
+      if (roundSolved || matchState.matchedIds.includes(id)) return;
+      playSound('pop');
+      speakText(word);
+
+      if (matchState.selectedWord) {
+        document.getElementById(`word-${matchState.selectedWord}`)?.classList.remove('btn-selected');
+      }
+      matchState.selectedWord = id;
+      document.getElementById(`word-${id}`).classList.add('btn-selected');
+      checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      const { selectedPic, selectedWord } = matchState;
+      if (!selectedPic || !selectedWord) return;
+
+      const picEl = document.getElementById(`pic-${selectedPic}`);
+      const wordEl = document.getElementById(`word-${selectedWord}`);
+
+      if (selectedPic === selectedWord) {
+        // Matched!
+        playSound('click');
+        matchState.matchedIds.push(selectedPic);
+        picEl.classList.remove('btn-selected');
+        wordEl.classList.remove('btn-selected');
+        picEl.classList.add('btn-correct');
+        wordEl.classList.add('btn-correct');
+        wordEl.textContent = `✅ ${wordEl.textContent}`;
+        picEl.disabled = true;
+        wordEl.disabled = true;
+
+        matchState.selectedPic = null;
+        matchState.selectedWord = null;
+
+        if (matchState.matchedIds.length === 4) {
+          completeRound();
+        }
+      } else {
+        // Gentle wobble reset
+        playSound('wrong');
+        showEncouragingHint('Oops! Those two do not match. Try again!');
+        picEl.classList.add('btn-wrong', 'animate-wobble');
+        wordEl.classList.add('btn-wrong', 'animate-wobble');
+
+        setTimeout(() => {
+          picEl.classList.remove('btn-selected', 'btn-wrong', 'animate-wobble');
+          wordEl.classList.remove('btn-selected', 'btn-wrong', 'animate-wobble');
+        }, 450);
+
+        matchState.selectedPic = null;
+        matchState.selectedWord = null;
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE B1: BUCKLE UP INTERACTIVE PUZZLE
+    // =========================================================================
+    function renderBuckleGame(r, arena) {
+      arena.innerHTML = `
+        <div class="bg-sky-100 border-4 border-sky-300 rounded-3xl p-5 flex flex-col items-center">
+          <div class="text-7xl sm:text-8xl mb-3">🚗🧒</div>
+          <button
+            id="buckle-btn"
+            onclick="snapSeatBelt()"
+            class="toy-btn animate-pulse-glow bg-amber-300 hover:bg-amber-400 border-4 border-amber-500 shadow-[0_7px_0_#d97706] rounded-3xl px-7 py-4 flex items-center gap-3 cursor-pointer"
+          >
+            <span class="text-4xl">🔓</span>
+            <span class="font-title text-2xl sm:text-3xl text-amber-950">TAP TO BUCKLE!</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function snapSeatBelt() {
+      if (roundSolved) return;
+      playSound('click');
+      const btn = document.getElementById('buckle-btn');
+      btn.classList.remove('animate-pulse-glow');
+      btn.className = 'bg-green-500 border-4 border-green-700 rounded-3xl px-7 py-4 flex items-center gap-3 text-white animate-happy';
+      btn.innerHTML = `
+        <span class="text-4xl">🔒✅</span>
+        <span class="font-title text-2xl sm:text-3xl">Wear a seat belt!</span>
+      `;
+      btn.disabled = true;
+      completeRound();
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE B2: CROSS THE ROAD LEFT & RIGHT PUZZLE
+    // =========================================================================
+    function renderCrossRoadGame(r, arena) {
+      crossStep = 0;
+      arena.innerHTML = `
+        <div class="bg-slate-700 border-4 border-slate-900 rounded-3xl p-4 mb-4 text-white">
+          <div class="flex items-center justify-around text-5xl sm:text-6xl mb-2">
+            <span id="walker-icon" class="transition-all duration-500">🧒</span>
+            <span class="tracking-widest text-2xl sm:text-3xl font-black text-slate-200">🦓 🦓 🦓</span>
+            <span>🏫</span>
+          </div>
+          <div class="flex justify-center gap-3 mt-3">
+            <div id="slot-left" class="bg-slate-800 border-2 border-dashed border-amber-300 rounded-2xl px-5 py-2 font-title text-xl sm:text-2xl text-amber-300">
+              1. ___
+            </div>
+            <div id="slot-right" class="bg-slate-800 border-2 border-dashed border-amber-300 rounded-2xl px-5 py-2 font-title text-xl sm:text-2xl text-amber-300">
+              2. ___
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <button
+            id="btn-left"
+            onclick="tapCrossDirection('left')"
+            class="toy-btn btn-choice rounded-3xl py-4 px-4 text-2xl sm:text-3xl font-black flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>⬅️</span> left
+          </button>
+          <button
+            id="btn-right"
+            onclick="tapCrossDirection('right')"
+            class="toy-btn btn-choice rounded-3xl py-4 px-4 text-2xl sm:text-3xl font-black flex items-center justify-center gap-2 cursor-pointer"
+          >
+            right <span>➡️</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function tapCrossDirection(dir) {
+      if (roundSolved) return;
+
+      if (crossStep === 0 && dir === 'left') {
+        playSound('pop');
+        speakText('Look left');
+        crossStep = 1;
+        const slotLeft = document.getElementById('slot-left');
+        slotLeft.textContent = '1. left ⬅️';
+        slotLeft.className = 'bg-green-600 border-2 border-green-300 rounded-2xl px-5 py-2 font-title text-xl sm:text-2xl text-white';
+        const btnLeft = document.getElementById('btn-left');
+        btnLeft.classList.add('btn-correct');
+        btnLeft.disabled = true;
+      } else if (crossStep === 1 && dir === 'right') {
+        playSound('pop');
+        const slotRight = document.getElementById('slot-right');
+        slotRight.textContent = '2. right ➡️';
+        slotRight.className = 'bg-green-600 border-2 border-green-300 rounded-2xl px-5 py-2 font-title text-xl sm:text-2xl text-white';
+        const btnRight = document.getElementById('btn-right');
+        btnRight.classList.add('btn-correct');
+        btnRight.disabled = true;
+        document.getElementById('walker-icon').textContent = '🧒🎉';
+        completeRound();
+      } else {
+        playSound('wrong');
+        const btn = document.getElementById(`btn-${dir}`);
+        btn.classList.add('btn-wrong', 'animate-wobble');
+        setTimeout(() => btn.classList.remove('btn-wrong', 'animate-wobble'), 400);
+        showEncouragingHint('First tap LEFT ⬅️, then tap RIGHT ➡️!');
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE B3: PAVEMENT SAFE WALK PUZZLE
+    // =========================================================================
+    function renderPavementGame(r, arena) {
+      arena.innerHTML = `
+        <div class="flex flex-col gap-3.5">
+          <button
+            id="zone-road"
+            onclick="tapStreetZone('road')"
+            class="toy-btn bg-slate-700 hover:bg-slate-600 border-4 border-slate-900 shadow-[0_6px_0_#0f172a] rounded-3xl p-4 text-white flex items-center justify-between cursor-pointer"
+          >
+            <span class="text-4xl sm:text-5xl">🚗 💨 🚛</span>
+            <span class="font-title text-xl sm:text-2xl text-amber-300">The Busy Road</span>
+          </button>
+
+          <button
+            id="zone-pavement"
+            onclick="tapStreetZone('pavement')"
+            class="toy-btn bg-amber-100 hover:bg-amber-200 border-4 border-amber-400 shadow-[0_6px_0_#d97706] rounded-3xl p-5 text-slate-900 flex items-center justify-between cursor-pointer"
+          >
+            <span id="pavement-walker" class="text-4xl sm:text-5xl">🚶 🌳</span>
+            <span class="font-title text-2xl sm:text-3xl text-amber-950">The Pavement</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function tapStreetZone(zone) {
+      if (roundSolved) return;
+      if (zone === 'pavement') {
+        const paveBtn = document.getElementById('zone-pavement');
+        paveBtn.classList.add('btn-correct');
+        document.getElementById('pavement-walker').textContent = '🚶✅ 🌳';
+        completeRound();
+      } else {
+        playSound('wrong');
+        const roadBtn = document.getElementById('zone-road');
+        roadBtn.classList.add('animate-wobble');
+        setTimeout(() => roadBtn.classList.remove('animate-wobble'), 400);
+        showEncouragingHint("Careful! Don't walk on the road! Tap the pavement!");
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE C1: PHONICS BLEND PUZZLE (cl / sl / gl)
+    // =========================================================================
+    function renderPhonicsGame(r, arena) {
+      arena.innerHTML = `
+        <div class="grid grid-cols-2 gap-3.5 mb-5">
+          ${r.items
+            .map(
+              (item, idx) => `
+            <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl p-4 flex flex-col items-center">
+              <div class="text-6xl sm:text-7xl mb-2">${item.emoji}</div>
+              <div id="phonics-word-${idx}" class="font-title text-3xl sm:text-4xl text-slate-900 tracking-wide">
+                <span class="inline-block bg-amber-200 border-2 border-dashed border-amber-500 text-amber-900 px-2.5 rounded-xl">__</span>${item.suffix}
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          ${r.tiles
+            .map(
+              tile => `
+            <button
+              onclick="tapPhonicsTile('${tile}', this)"
+              class="toy-btn btn-choice rounded-2xl py-4 font-title text-3xl sm:text-4xl cursor-pointer"
+            >
+              ${tile}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function tapPhonicsTile(tile, btnEl) {
+      if (roundSolved) return;
+      const r = ROUNDS[currentIndex];
+      if (tile === r.correctTile) {
+        btnEl.classList.add('btn-correct');
+        r.items.forEach((item, idx) => {
+          const wordBox = document.getElementById(`phonics-word-${idx}`);
+          wordBox.innerHTML = `<span class="text-green-600">${r.correctTile}</span>${item.suffix}`;
+          wordBox.classList.add('animate-happy');
+        });
+        completeRound();
+      } else {
+        playSound('wrong');
+        btnEl.classList.add('btn-wrong', 'animate-wobble');
+        btnEl.disabled = true;
+        showEncouragingHint(`Not "${tile}"! Listen to the start sound and try again!`);
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE C2: PLURAL SPELLING PUZZLE
+    // =========================================================================
+    function renderPluralGame(r, arena) {
+      arena.innerHTML = `
+        <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl p-4 mb-5 flex items-center justify-around gap-2">
+          <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-1">${r.singularEmoji}</div>
+            <div class="font-title text-xl sm:text-2xl text-slate-700">${r.singularText}</div>
+          </div>
+          <div class="text-3xl sm:text-4xl font-black text-sky-500">➔</div>
+          <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-1">${r.pluralEmoji}</div>
+            <div id="plural-slot" class="font-title text-2xl sm:text-3xl text-amber-800 bg-amber-200 border-2 border-dashed border-amber-500 px-4 py-1 rounded-2xl">
+              2 ___
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          ${r.tiles
+            .map(
+              tile => `
+            <button
+              onclick="tapPluralTile('${tile}', this)"
+              class="toy-btn btn-choice rounded-2xl py-4 px-2 font-title text-2xl sm:text-3xl cursor-pointer"
+            >
+              ${tile}
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function tapPluralTile(tile, btnEl) {
+      if (roundSolved) return;
+      const r = ROUNDS[currentIndex];
+      if (tile === r.correctTile) {
+        btnEl.classList.add('btn-correct');
+        const slot = document.getElementById('plural-slot');
+        slot.textContent = `2 ${tile}`;
+        slot.className = 'font-title text-2xl sm:text-3xl text-white bg-green-500 border-2 border-green-700 px-4 py-1 rounded-2xl animate-happy';
+        completeRound();
+      } else {
+        playSound('wrong');
+        btnEl.classList.add('btn-wrong', 'animate-wobble');
+        btnEl.disabled = true;
+        showEncouragingHint('Check the ending letters and try again!');
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE D1: WORD TRAIN SENTENCE BUILDER
+    // =========================================================================
+    function renderTrainGame(r, arena) {
+      trainBuilt = [];
+      const shuffled = shuffleArray(r.words);
+
+      arena.innerHTML = `
+        <div class="bg-sky-50 border-3 border-sky-200 rounded-3xl p-4 mb-4">
+          <div class="text-5xl sm:text-6xl mb-3">${r.visual}</div>
+          <div class="flex items-center justify-center flex-wrap gap-2 min-h-[60px] bg-white border-3 border-dashed border-sky-300 rounded-2xl p-2.5" id="train-track">
+            <span class="text-3xl">🚂</span>
+            <span id="train-placeholder" class="text-slate-400 font-extrabold text-lg">Tap words below...</span>
+          </div>
+        </div>
+
+        <div id="train-bank" class="flex flex-wrap items-center justify-center gap-3"></div>
+      `;
+
+      const bank = document.getElementById('train-bank');
+      shuffled.forEach((word, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `train-word-${idx}`;
+        btn.className = 'toy-btn btn-choice rounded-2xl py-3.5 px-5 font-title text-2xl sm:text-3xl cursor-pointer';
+        btn.textContent = word;
+        btn.onclick = () => tapTrainWord(word, btn);
+        bank.appendChild(btn);
+      });
+    }
+
+    function tapTrainWord(word, btnEl) {
+      if (roundSolved) return;
+      const r = ROUNDS[currentIndex];
+      const expectedWord = r.words[trainBuilt.length];
+
+      if (word === expectedWord) {
+        playSound('pop');
+        speakText(word.replace(/[!.?,]/g, ''));
+        trainBuilt.push(word);
+        btnEl.classList.add('btn-correct');
+        btnEl.disabled = true;
+
+        const placeholder = document.getElementById('train-placeholder');
+        if (placeholder) placeholder.remove();
+
+        const car = document.createElement('span');
+        car.className = 'bg-green-500 text-white font-title text-xl sm:text-2xl px-3.5 py-1.5 rounded-xl shadow animate-happy';
+        car.textContent = word;
+        document.getElementById('train-track').appendChild(car);
+
+        if (trainBuilt.length === r.words.length) {
+          completeRound();
+        }
+      } else {
+        playSound('wrong');
+        btnEl.classList.add('btn-wrong', 'animate-wobble');
+        setTimeout(() => btnEl.classList.remove('btn-wrong', 'animate-wobble'), 400);
+        showEncouragingHint(`Tap "${expectedWord}" next!`);
+      }
+    }
+
+    // =========================================================================
+    // MINI-GAME TYPE D2 / B: MULTIPLE CHOICE SCENE ROUND
+    // =========================================================================
+    function renderChoiceGame(r, arena) {
+      arena.innerHTML = `
+        ${r.visual || ''}
+        <div id="choice-list" class="flex flex-col gap-3"></div>
+      `;
+
+      const list = document.getElementById('choice-list');
+      r.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'toy-btn btn-choice w-full py-4 px-5 rounded-2xl text-xl sm:text-2xl font-black text-center cursor-pointer';
+        btn.textContent = optText;
+        btn.onclick = () => {
+          if (roundSolved) return;
+          if (idx === r.correctIndex) {
+            btn.classList.add('btn-correct');
+            list.querySelectorAll('button').forEach(b => (b.disabled = true));
+            completeRound();
+          } else {
+            playSound('wrong');
+            btn.classList.add('btn-wrong', 'animate-wobble');
+            btn.disabled = true;
+            showEncouragingHint('Boing! Try another answer!');
+          }
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // LIGHTWEIGHT CELEBRATION CONFETTI
+    // =========================================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count) {
+      const colors = ['#22c55e', '#facc15', '#38bdf8', '#f43f5e', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          size: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 5,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+
+      particles = particles.filter(p => p.y < canvas.height + 30);
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+      }
+    }
+
+    function stopConfetti() {
+      particles = [];
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+</body>
+</html>
